@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b1420">
   <meta name="robots" content="noindex">
   <title>Christmas Duets</title>
   <style>
@@ -29,6 +30,7 @@
     }
     #room {
       position: relative;
+      overflow: hidden;
       flex: 1 0 auto;
       min-height: 560px;
       display: flex;
@@ -44,6 +46,7 @@
       top: 0;
       width: 100%;
       height: calc(100% - 60px);
+      overflow: visible; /* lets the upper branches fill tall screens */
     }
     h1 {
       position: absolute;
@@ -122,7 +125,7 @@
         radial-gradient(ellipse at 24% 55%, transparent 0 5px, var(--ribbon) 6px 18px, transparent 19px),
         radial-gradient(ellipse at 76% 55%, transparent 0 5px, var(--ribbon) 6px 18px, transparent 19px);
     }
-    .box:hover { transform: translateY(-6px); }
+    @media (hover: hover) { .box:hover { transform: translateY(-6px); } }
     .box:focus-visible { outline: 4px solid #fff; outline-offset: 14px; }
     .play {
       position: absolute;
@@ -206,12 +209,47 @@
     #now { margin: 0 0 .4rem; min-height: 1.2em; }
     audio { display: block; width: 100%; max-width: 640px; margin: 0 auto; }
 
-    /* ---------- phones ---------- */
-    @media (max-width: 640px) {
-      #room { min-height: 700px; }
+    /* ---------- touch ---------- */
+    .present { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
+    .box:active { transform: scale(.95); }
+
+    /* ---------- phones, upright: 2 x 2, all on one screen ---------- */
+    @media (max-width: 640px) and (orientation: portrait) {
+      #room { min-height: 440px; }
+      #tree { left: -25%; width: 150%; }
+      h1 { top: calc(.5rem + env(safe-area-inset-top)); }
       .extra { display: none; }
-      #presents { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
-      .box { height: calc(var(--h) * .8); }
+      #presents {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.1rem 1.25rem;
+        padding: 0 1rem 14px;
+      }
+      /* box height follows the screen height */
+      .box { height: clamp(66px, calc((100vh - 390px) / 2), 150px); height: clamp(66px, calc((100dvh - 390px) / 2), 150px); }
+      .tag { min-height: 74px; padding: 20px .35rem .4rem; }
+      .tag strong { font-size: .92rem; }
+      .tag em { margin-top: .1rem; font-size: .9rem; }
+      .play { width: 64px; height: 64px; }
+      .play::after { left: 20px; top: 14px; border-width: 14px 0 14px 22px; }
+      .present.playing .play::after { left: 17px; top: 15px; width: 22px; height: 26px; border-width: 0 8px; }
+    }
+
+    /* ---------- phones, sideways: one short row ---------- */
+    @media (max-height: 500px) and (orientation: landscape) {
+      #room { min-height: 260px; }
+      h1 { top: .25rem; font-size: 1.5rem; }
+      .extra { display: none; }
+      #presents { gap: 1.25rem; padding: 0 1rem 8px; }
+      .box { height: clamp(66px, calc(100vh - 260px), 130px); height: clamp(66px, calc(100dvh - 260px), 130px); }
+      .tag { min-height: 70px; padding: 20px .35rem .3rem; }
+      .tag strong { font-size: .85rem; }
+      .tag em { margin-top: 0; font-size: .85rem; }
+      .play { width: 56px; height: 56px; }
+      .play::after { left: 17px; top: 12px; border-width: 12px 0 12px 19px; }
+      .present.playing .play::after { left: 14px; top: 13px; width: 20px; height: 22px; border-width: 0 7px; }
+      footer { display: flex; align-items: center; gap: .75rem; padding-top: .3rem; padding-bottom: calc(.3rem + env(safe-area-inset-bottom)); }
+      #now { flex: 1; margin: 0; font-size: .85rem; }
+      audio { flex: 1.4; height: 40px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .bulb { animation: none; }
@@ -225,6 +263,8 @@
       <!-- bottom of the Christmas tree -->
       <svg id="tree" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <rect x="455" y="400" width="90" height="190" fill="#4a2a14"/>
+        <path fill="#08291a" d="M470 -460 H530 L660 -190 Q580 -215 500 -185 Q420 -215 340 -190 Z"/>
+        <path fill="#0a321e" d="M430 -260 H570 L740 70 Q620 35 500 75 Q380 35 260 70 Z"/>
         <path fill="#0d3b22" d="M390 -20 H610 L800 230 Q740 215 720 245 Q690 215 650 250 Q610 220 570 255 Q535 225 500 258 Q465 225 430 255 Q390 220 350 250 Q310 215 280 245 Q260 215 200 230 Z"/>
         <path fill="#13502c" d="M340 110 H660 L890 375 Q825 355 800 390 Q760 355 715 395 Q670 360 625 400 Q580 365 540 405 Q500 370 460 405 Q420 365 375 400 Q330 360 285 395 Q240 355 200 390 Q175 355 110 375 Z"/>
         <path fill="#196436" d="M300 260 H700 L975 505 Q905 490 875 525 Q830 490 780 530 Q730 495 680 535 Q630 500 585 540 Q540 505 500 540 Q460 505 415 540 Q370 500 320 535 Q270 495 220 530 Q170 490 125 525 Q95 490 25 505 Z"/>
@@ -334,11 +374,26 @@
       player.play().catch(() => {});
     }
 
-    boxes.forEach((box, i) => box.addEventListener('click', () => {
+    // the whole present, tag included, is tappable
+    boxes.forEach((box, i) => box.parentElement.addEventListener('click', () => {
       if (i !== current) { select(i); play(); }
       else if (player.paused) play();
       else player.pause();
     }));
+
+    // song info and skip buttons on the phone's lock screen
+    function skip(step) {
+      select((current + step + boxes.length) % boxes.length);
+      play();
+    }
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.setActionHandler('previoustrack', () => skip(-1));
+      navigator.mediaSession.setActionHandler('nexttrack', () => skip(1));
+      player.addEventListener('play', () => {
+        const { title, by } = boxes[current].dataset;
+        navigator.mediaSession.metadata = new MediaMetadata({ title, artist: by, album: 'Christmas Duets' });
+      });
+    }
 
     player.addEventListener('play', () => {
       const { title, by } = boxes[current].dataset;
