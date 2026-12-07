@@ -213,9 +213,13 @@
 
     /* ---------- phones, upright: 2 x 2, all on one screen ---------- */
     @media (max-width: 640px) and (orientation: portrait) {
-      #room { min-height: 440px; }
+      #room { min-height: 0; }
+      /* slim player */
+      footer { padding: .25rem .75rem calc(.25rem + env(safe-area-inset-bottom)); border-top-width: 3px; }
+      #now { margin: 0 0 .15rem; font-size: .75rem; }
+      audio { height: 36px; }
       #tree { left: -25%; width: 150%; }
-      h1 { padding-top: calc(.5rem + env(safe-area-inset-top)); font-size: 2rem; }
+      h1 { padding: calc(.4rem + env(safe-area-inset-top)) .5rem 36px; font-size: 1.8rem; }
       .extra { display: none; }
       #presents {
         grid-template-columns: repeat(2, 1fr);
@@ -223,7 +227,7 @@
         padding: 0 1rem 14px;
       }
       /* box height follows the screen height */
-      .box { height: clamp(66px, calc((100vh - 390px) / 2), 150px); height: clamp(66px, calc((100dvh - 390px) / 2), 150px); }
+      .box { height: clamp(56px, calc((100vh - 350px) / 2), 150px); height: clamp(56px, calc((100dvh - 350px) / 2), 150px); }
       .tag { min-height: 74px; padding: 20px .35rem .4rem; }
       .tag strong { font-size: .92rem; }
       .tag em { margin-top: .1rem; font-size: .9rem; }
@@ -234,7 +238,7 @@
 
     /* ---------- phones, sideways: one short row ---------- */
     @media (max-height: 500px) and (orientation: landscape) {
-      #room { min-height: 260px; }
+      #room { min-height: 0; }
       h1 { padding: .25rem .5rem 34px; font-size: 1.5rem; }
       .extra { display: none; }
       #presents { gap: 1.25rem; padding: 0 1rem 8px; }
@@ -247,7 +251,7 @@
       .present.playing .play::after { left: 14px; top: 13px; width: 6px; height: 22px; border-width: 0 7px; }
       footer { display: flex; align-items: center; gap: .75rem; padding-top: .3rem; padding-bottom: calc(.3rem + env(safe-area-inset-bottom)); }
       #now { flex: 1; margin: 0; font-size: .85rem; }
-      audio { flex: 1.4; height: 40px; }
+      audio { flex: 1.4; height: 36px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .bulb { animation: none; }
