@@ -6,154 +6,355 @@
   <meta name="robots" content="noindex">
   <title>Christmas Duets</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #0f2a22;
-      color: #f6f1e4;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
       font-family: Georgia, serif;
+      color: #fdf6e3;
+      background: #2b1420;
     }
-    main { width: min(92vw, 28rem); padding: 2rem 0; }
-    h1 { text-align: center; font-weight: normal; color: #e8c872; }
-    ol { list-style: none; padding: 0; }
-    li { margin-bottom: .6rem; }
-    button {
-      width: 100%;
-      padding: 1rem;
-      text-align: left;
-      font: inherit;
-      font-size: 1.1rem;
-      color: inherit;
-      background: #173b30;
-      border: 1px solid #2d5a4a;
-      border-radius: .5rem;
-      cursor: pointer;
-    }
-    button:hover { border-color: #e8c872; }
-    button[aria-current="true"] { background: #7d1f27; border-color: #e8c872; }
-    audio { width: 100%; }
-    #status { text-align: center; min-height: 1.5em; }
-    /* ---- maximum festive ---- */
-    button small { display: block; margin-left: 1.8rem; color: #e8c872; font-style: italic; }
-    body {
+
+    /* ---------- the room ---------- */
+    #scene {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
       overflow-x: hidden;
-      background: repeating-linear-gradient(45deg, #b3121f 0 30px, #0b6b2e 30px 60px);
+      display: flex;
+      flex-direction: column;
     }
-    main {
-      position: relative; z-index: 1; box-sizing: border-box;
-      margin: 5rem 0; padding: 1.5rem;
-      background: #0f2a22; border-radius: 1rem;
-      border: 10px dashed #e8c872;
-      box-shadow: 0 0 40px 10px #ffd700;
+    #room {
+      position: relative;
+      flex: 1 0 auto;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background:
+        linear-gradient(to top, #5a3118 0 110px, #2e170b 110px 118px, transparent 118px),
+        radial-gradient(ellipse at 50% 55%, #6b2f33, #2b1420 75%);
+    }
+    #tree {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: calc(100% - 60px);
     }
     h1 {
-      font-size: 2.2rem; font-weight: bold; color: #ffd700;
-      text-shadow: 3px 3px #b3121f, -3px -3px #0b6b2e;
-      animation: wobble 1s ease-in-out infinite alternate;
+      position: absolute;
+      top: .6rem;
+      left: 0;
+      right: 0;
+      margin: 0;
+      text-align: center;
+      font-size: clamp(1.8rem, 6vw, 3.2rem);
+      color: #ffd75e;
+      text-shadow: 0 3px 8px #000, 0 0 20px #000;
     }
-    button::before { content: "\1F384  "; }
-    button { position: relative; }
-    button::after { content: "\1F381"; position: absolute; right: 1rem; top: 35%; }
-    button[aria-current="true"] { animation: pulse .8s ease-in-out infinite alternate; }
-    .lights {
-      position: fixed; left: 0; right: 0; z-index: 2; pointer-events: none;
-      display: flex; justify-content: space-around; border-top: 3px solid #123;
+    .bulb { animation: twinkle 1.2s ease-in-out infinite alternate; }
+    .bulb:nth-of-type(2n) { animation-delay: -.6s; }
+    .bulb:nth-of-type(3n) { animation-delay: -.9s; }
+    @keyframes twinkle { to { opacity: .3; } }
+
+    /* ---------- presents ---------- */
+    #presents {
+      position: relative;
+      list-style: none;
+      margin: 0 auto;
+      padding: 0 1rem 36px;
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: end;
+      gap: 1.5rem;
     }
-    .lights.top { top: 8px; }
-    .lights.bottom { bottom: 14px; }
-    .lights i {
-      width: 14px; height: 22px; border-radius: 50%;
-      background: currentColor; box-shadow: 0 0 16px 6px currentColor;
-      animation: twinkle 1s ease-in-out infinite alternate;
+    .present {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-    .lights i:nth-child(4n+1) { color: #ff2d2d; }
-    .lights i:nth-child(4n+2) { color: #2dff57; animation-delay: -.5s; }
-    .lights i:nth-child(4n+3) { color: #2da8ff; animation-delay: -.25s; }
-    .lights i:nth-child(4n)   { color: #ffe12d; animation-delay: -.75s; }
-    .deco { position: fixed; pointer-events: none; user-select: none; line-height: 1; }
-    .flake { top: -3rem; z-index: 3; opacity: .85; animation: fall linear infinite; }
-    .sleigh { top: 2.5rem; left: 0; z-index: 3; font-size: 3rem; white-space: nowrap; animation: fly 9s linear infinite; }
-    .corner { font-size: clamp(3rem, 12vw, 9rem); animation: wobble 1.2s ease-in-out infinite alternate; }
-    .banner { text-align: center; font-size: 1.8rem; margin: .5rem 0; }
-    @keyframes twinkle { to { opacity: .25; } }
-    @keyframes wobble { from { transform: rotate(-4deg); } to { transform: rotate(4deg) scale(1.04); } }
-    @keyframes pulse { to { transform: scale(1.05); box-shadow: 0 0 20px #ffd700; } }
-    @keyframes fall { to { transform: translate(60px, 115vh) rotate(360deg); } }
-    @keyframes fly { from { transform: translateX(-110%); } to { transform: translateX(100vw); } }
+    .box {
+      position: relative;
+      width: 100%;
+      max-width: 190px;
+      height: var(--h);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      background:
+        linear-gradient(90deg, transparent calc(50% - 12px), var(--ribbon) 0 calc(50% + 12px), transparent 0),
+        linear-gradient(90deg, #0004, transparent 25% 75%, #0004),
+        var(--paper);
+      box-shadow: 0 12px 18px #0009;
+      transition: transform .15s;
+    }
+    /* lid */
+    .box::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      top: -6px;
+      height: 30px;
+      border-radius: 4px;
+      background:
+        linear-gradient(90deg, transparent calc(50% - 12px), var(--ribbon) 0 calc(50% + 12px), transparent 0),
+        linear-gradient(#fff3, #0003),
+        var(--color);
+      box-shadow: 0 4px 6px #0006;
+    }
+    /* bow */
+    .box::after {
+      content: "";
+      position: absolute;
+      left: calc(50% - 40px);
+      top: -34px;
+      width: 80px;
+      height: 30px;
+      background:
+        radial-gradient(circle at 50% 75%, var(--ribbon) 0 9px, transparent 10px),
+        radial-gradient(ellipse at 24% 55%, transparent 0 5px, var(--ribbon) 6px 18px, transparent 19px),
+        radial-gradient(ellipse at 76% 55%, transparent 0 5px, var(--ribbon) 6px 18px, transparent 19px);
+    }
+    .box:hover { transform: translateY(-6px); }
+    .box:focus-visible { outline: 4px solid #fff; outline-offset: 14px; }
+    .play {
+      position: absolute;
+      left: 50%;
+      top: calc(50% + 12px);
+      translate: -50% -50%;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #fffaf0;
+      border: 4px solid #ffd75e;
+      box-shadow: 0 4px 10px #0008;
+    }
+    .play::after {  /* triangle */
+      content: "";
+      position: absolute;
+      left: 25px;
+      top: 18px;
+      border-style: solid;
+      border-width: 16px 0 16px 26px;
+      border-color: transparent transparent transparent #9b1b25;
+    }
+    .present.playing .play::after {  /* pause bars */
+      left: 21px;
+      top: 19px;
+      width: 26px;
+      height: 30px;
+      border-width: 0 9px;
+      border-color: #9b1b25;
+    }
+    .present.current .play { box-shadow: 0 0 0 6px #ffd75e66, 0 0 28px 10px #ffd75e; }
+
+    /* untagged presents tucked behind */
+    .extra {
+      position: absolute;
+      bottom: 105px;
+      box-shadow: 0 8px 12px #0009;
+      filter: brightness(.75);
+      background:
+        linear-gradient(90deg, transparent 42%, var(--ribbon) 0 58%, transparent 0),
+        linear-gradient(var(--ribbon) 0 0) 0 30% / 100% 10px no-repeat,
+        var(--color);
+    }
+
+    /* ---------- gift tags ---------- */
+    .tag {
+      position: relative;
+      z-index: 1;
+      margin-top: -10px;
+      width: 100%;
+      max-width: 180px;
+      min-height: 88px;
+      padding: 22px .5rem .6rem;
+      text-align: center;
+      color: #3b1f14;
+      background: #f6e7c4;
+      clip-path: polygon(18% 0, 82% 0, 100% 22%, 100% 100%, 0 100%, 0 22%);
+      rotate: var(--tilt);
+    }
+    .tag::before {  /* string hole */
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: calc(50% - 5px);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #5a3118;
+      box-shadow: 0 0 0 2px #c9a45c;
+    }
+    .tag strong { display: block; font-size: 1rem; line-height: 1.2; }
+    .tag em { display: block; margin-top: .25rem; color: #9b1b25; }
+
+    /* ---------- player ---------- */
+    footer {
+      padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom));
+      text-align: center;
+      background: #14301f;
+      border-top: 4px solid #ffd75e;
+    }
+    #now { margin: 0 0 .4rem; min-height: 1.2em; }
+    audio { display: block; width: 100%; max-width: 640px; margin: 0 auto; }
+
+    /* ---------- phones ---------- */
+    @media (max-width: 640px) {
+      #room { min-height: 700px; }
+      .extra { display: none; }
+      #presents { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
+      .box { height: calc(var(--h) * .8); }
+    }
     @media (prefers-reduced-motion: reduce) {
-      *, .lights i { animation: none !important; }
-      .flake, .sleigh { display: none; }
+      .bulb { animation: none; }
+      .box { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div aria-hidden="true">
-    <div class="lights top"></div>
-    <div class="lights bottom"></div>
-    <div class="deco sleigh">🦌🦌🦌🦌🛷🎅💨</div>
-    <div class="deco corner" style="left:2vw;bottom:3rem">🎄</div>
-    <div class="deco corner" style="right:2vw;bottom:3rem">⛄</div>
-    <div class="deco corner" style="left:2vw;top:7rem">🎅</div>
-    <div class="deco corner" style="right:2vw;top:7rem">🌟</div>
+  <div id="scene">
+    <div id="room">
+      <!-- bottom of the Christmas tree -->
+      <svg id="tree" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect x="455" y="400" width="90" height="190" fill="#4a2a14"/>
+        <path fill="#0d3b22" d="M390 -20 H610 L800 230 Q740 215 720 245 Q690 215 650 250 Q610 220 570 255 Q535 225 500 258 Q465 225 430 255 Q390 220 350 250 Q310 215 280 245 Q260 215 200 230 Z"/>
+        <path fill="#13502c" d="M340 110 H660 L890 375 Q825 355 800 390 Q760 355 715 395 Q670 360 625 400 Q580 365 540 405 Q500 370 460 405 Q420 365 375 400 Q330 360 285 395 Q240 355 200 390 Q175 355 110 375 Z"/>
+        <path fill="#196436" d="M300 260 H700 L975 505 Q905 490 875 525 Q830 490 780 530 Q730 495 680 535 Q630 500 585 540 Q540 505 500 540 Q460 505 415 540 Q370 500 320 535 Q270 495 220 530 Q170 490 125 525 Q95 490 25 505 Z"/>
+
+        <!-- garlands -->
+        <g fill="none" stroke="#e8c15a" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 11">
+          <path d="M290 195 Q500 285 710 185"/>
+          <path d="M215 330 Q500 450 785 320"/>
+          <path d="M135 455 Q500 590 865 445"/>
+        </g>
+
+        <!-- ornaments -->
+        <g stroke="#ffffff55" stroke-width="3">
+          <circle cx="370" cy="150" r="19" fill="#c8202f"/>
+          <circle cx="615" cy="130" r="17" fill="#2a6fd0"/>
+          <circle cx="500" cy="205" r="21" fill="#d9a520"/>
+          <circle cx="285" cy="300" r="22" fill="#2a6fd0"/>
+          <circle cx="440" cy="335" r="18" fill="#c8202f"/>
+          <circle cx="665" cy="295" r="23" fill="#c8202f"/>
+          <circle cx="795" cy="360" r="17" fill="#d9a520"/>
+          <circle cx="160" cy="470" r="22" fill="#c8202f"/>
+          <circle cx="345" cy="475" r="20" fill="#d9a520"/>
+          <circle cx="560" cy="465" r="22" fill="#2a6fd0"/>
+          <circle cx="745" cy="470" r="20" fill="#8e44ad"/>
+          <circle cx="880" cy="480" r="18" fill="#2a6fd0"/>
+        </g>
+
+        <!-- lights -->
+        <g style="filter: drop-shadow(0 0 8px #fff3a0)">
+          <circle class="bulb" cx="430" cy="105" r="7" fill="#fff3a0"/>
+          <circle class="bulb" cx="560" cy="180" r="7" fill="#ff6b6b"/>
+          <circle class="bulb" cx="320" cy="215" r="7" fill="#7dff9b"/>
+          <circle class="bulb" cx="690" cy="205" r="7" fill="#7cc4ff"/>
+          <circle class="bulb" cx="380" cy="290" r="7" fill="#ff6b6b"/>
+          <circle class="bulb" cx="555" cy="310" r="7" fill="#fff3a0"/>
+          <circle class="bulb" cx="225" cy="365" r="7" fill="#7cc4ff"/>
+          <circle class="bulb" cx="725" cy="360" r="7" fill="#7dff9b"/>
+          <circle class="bulb" cx="505" cy="380" r="7" fill="#7cc4ff"/>
+          <circle class="bulb" cx="255" cy="450" r="7" fill="#fff3a0"/>
+          <circle class="bulb" cx="445" cy="470" r="7" fill="#ff6b6b"/>
+          <circle class="bulb" cx="655" cy="455" r="7" fill="#fff3a0"/>
+          <circle class="bulb" cx="830" cy="440" r="7" fill="#ff6b6b"/>
+          <circle class="bulb" cx="90" cy="495" r="7" fill="#7dff9b"/>
+          <circle class="bulb" cx="935" cy="495" r="7" fill="#7dff9b"/>
+        </g>
+      </svg>
+
+      <h1>Christmas Duets</h1>
+
+      <!-- untagged presents -->
+      <div aria-hidden="true">
+        <div class="extra" style="left:4%; width:110px; height:90px; --color:#c9791c; --ribbon:#fff1c9"></div>
+        <div class="extra" style="left:11%; width:70px; height:140px; --color:#17807e; --ribbon:#f4f1e8"></div>
+        <div class="extra" style="right:10%; width:80px; height:130px; --color:#a8324a; --ribbon:#cfe8d0"></div>
+        <div class="extra" style="right:3%; width:120px; height:80px; --color:#2c4a8c; --ribbon:#ffd75e"></div>
+      </div>
+
+      <ul id="presents">
+        <li class="present" style="--h:170px; --color:#b3202c; --paper:radial-gradient(circle, #fff6 4px, transparent 5px) 0 0/26px 26px #b3202c; --ribbon:#ffd75e; --tilt:-3deg">
+          <button class="box" data-src="songs/oh-holy-night.mp3" data-title="Oh Holy Night" data-by="Nick"><span class="play"></span></button>
+          <div class="tag"><strong>Oh Holy Night</strong><em>by Nick</em></div>
+        </li>
+        <li class="present" style="--h:140px; --color:#2257a8; --paper:repeating-linear-gradient(45deg, #2257a8 0 14px, #3670c4 14px 28px); --ribbon:#e8eef7; --tilt:2deg">
+          <button class="box" data-src="songs/baby-its-cold-outside.mp3" data-title="Baby It's Cold Outside" data-by="Chris"><span class="play"></span></button>
+          <div class="tag"><strong>Baby It's Cold Outside</strong><em>by Chris</em></div>
+        </li>
+        <li class="present" style="--h:190px; --color:#1f8a4c; --paper:repeating-linear-gradient(90deg, #1f8a4c 0 18px, #2aa35d 18px 36px); --ribbon:#d62839; --tilt:-2deg">
+          <button class="box" data-src="songs/christmas-time-is-here.mp3" data-title="Christmas Time Is Here" data-by="Nick"><span class="play"></span></button>
+          <div class="tag"><strong>Christmas Time Is Here</strong><em>by Nick</em></div>
+        </li>
+        <li class="present" style="--h:155px; --color:#6d2f8f; --paper:radial-gradient(circle, #ffd75e99 3px, transparent 4px) 0 0/22px 22px #6d2f8f; --ribbon:#f4f1e8; --tilt:3deg">
+          <button class="box" data-src="songs/christmas-shoes.mp3" data-title="Christmas Shoes" data-by="Logan"><span class="play"></span></button>
+          <div class="tag"><strong>Christmas Shoes</strong><em>by Logan</em></div>
+        </li>
+      </ul>
+    </div>
   </div>
-  <main>
-    <div class="banner" aria-hidden="true">🎅🤶🦌⛄🦌🧝</div>
-    <h1>Christmas Duets</h1>
-    <div class="banner" aria-hidden="true">🔔⭐🍪🥛🕯️🔔</div>
-    <ol id="list">
-      <li><button data-src="songs/oh-holy-night.mp3">Oh Holy Night <small>by Nick</small></button></li>
-      <li><button data-src="songs/baby-its-cold-outside.mp3">Baby It's Cold Outside <small>by Chris</small></button></li>
-      <li><button data-src="songs/christmas-time-is-here.mp3">Christmas Time Is Here <small>by Nick</small></button></li>
-      <li><button data-src="songs/christmas-shoes.mp3">Christmas Shoes <small>by Logan</small></button></li>
-    </ol>
+
+  <footer>
+    <p id="now" role="status">Pick a present to play</p>
     <audio id="player" controls preload="metadata"></audio>
-    <p id="status" role="status"></p>
-    <div class="banner" aria-hidden="true">🎁🍬❄️☃️❄️🍬🎁</div>
-  </main>
+  </footer>
+
   <script>
     const player = document.getElementById('player');
-    const status = document.getElementById('status');
-    const buttons = [...document.querySelectorAll('#list button')];
+    const now = document.getElementById('now');
+    const boxes = [...document.querySelectorAll('.box')];
     let current = 0;
+
+    function update() {
+      boxes.forEach((box, i) => {
+        const playing = i === current && !player.paused;
+        box.parentElement.classList.toggle('current', i === current);
+        box.parentElement.classList.toggle('playing', playing);
+        box.setAttribute('aria-label',
+          `${playing ? 'Pause' : 'Play'} ${box.dataset.title} by ${box.dataset.by}`);
+      });
+    }
 
     function select(i) {
       current = i;
-      buttons.forEach((b, n) => b.setAttribute('aria-current', n === i));
-      player.src = buttons[i].dataset.src;
-      status.textContent = '';
+      player.src = boxes[i].dataset.src;
+      update();
     }
 
-    function play(i) {
-      select(i);
+    function play() {
       player.play().catch(() => {});
     }
 
-    buttons.forEach((b, i) => b.addEventListener('click', () => play(i)));
+    boxes.forEach((box, i) => box.addEventListener('click', () => {
+      if (i !== current) { select(i); play(); }
+      else if (player.paused) play();
+      else player.pause();
+    }));
+
+    player.addEventListener('play', () => {
+      const { title, by } = boxes[current].dataset;
+      now.textContent = `Now playing: ${title} by ${by}`;
+      update();
+    });
+    player.addEventListener('pause', update);
     player.addEventListener('ended', () => {
-      if (current + 1 < buttons.length) play(current + 1);
+      if (current + 1 < boxes.length) { select(current + 1); play(); }
+      else update();
     });
     player.addEventListener('error', () => {
-      status.textContent = "Sorry, this song couldn't be loaded.";
+      now.textContent = "Sorry, this song couldn't be loaded.";
     });
-    select(0);
 
-    document.querySelectorAll('.lights').forEach(row => {
-      for (let i = 0; i < Math.ceil(innerWidth / 40); i++) row.append(document.createElement('i'));
-    });
-    const flakes = ['❄️', '❅', '❆', '❄️', '🎁', '🍬', '⭐'];
-    for (let i = 0; i < 60; i++) {
-      const f = document.createElement('div');
-      f.className = 'deco flake';
-      f.setAttribute('aria-hidden', 'true');
-      f.textContent = flakes[i % flakes.length];
-      f.style.left = Math.random() * 100 + 'vw';
-      f.style.fontSize = 1 + Math.random() * 1.5 + 'rem';
-      f.style.animationDuration = 5 + Math.random() * 8 + 's';
-      f.style.animationDelay = -Math.random() * 13 + 's';
-      document.body.append(f);
-    }
+    select(0);
   </script>
 </body>
 </html>
