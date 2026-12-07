@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#2b1420">
   <meta name="robots" content="noindex">
-  <title>Christmas Duets</title>
+  <title>Christmas 2008: Holiday Duets</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -207,6 +207,31 @@
     #now { margin: 0 0 .4rem; min-height: 1.2em; }
     audio { display: block; width: 100%; max-width: 640px; margin: 0 auto; }
 
+    /* ---------- festive header ---------- */
+    h1 { line-height: 1.1; text-shadow: none; }
+    h1 .sub {
+      display: block;
+      font-size: .45em;
+      color: #fff;
+      text-shadow: 0 2px 4px #000, 0 0 12px #000;
+    }
+    h1 .row { display: flex; justify-content: center; align-items: center; gap: .25em; }
+    h1 .big {
+      white-space: nowrap;
+      font-size: 1.15em;
+      color: transparent;
+      /* candy cane stripes, plus a dusting of snow along the top */
+      background:
+        linear-gradient(#fff 0 24%, transparent 38%),
+        repeating-linear-gradient(-45deg, #e3212f 0 6px, #fff 6px 10px, #1fa34a 10px 16px, #fff 16px 20px);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-stroke: 1px #ffd75e;
+      filter: drop-shadow(0 3px 2px #000) drop-shadow(0 0 10px #000);
+    }
+    .cane { width: .6em; height: 1em; flex: none; filter: drop-shadow(0 2px 3px #000); rotate: -12deg; }
+    .cane.flip { transform: scaleX(-1); rotate: 12deg; }
+
     /* ---------- touch ---------- */
     .present { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
     .box:active { transform: scale(.95); }
@@ -227,7 +252,7 @@
         padding: 0 1rem 14px;
       }
       /* box height follows the screen height */
-      .box { height: clamp(56px, calc((100vh - 350px) / 2), 150px); height: clamp(56px, calc((100dvh - 350px) / 2), 150px); }
+      .box { height: clamp(52px, calc((100vh - 372px) / 2), 150px); height: clamp(52px, calc((100dvh - 372px) / 2), 150px); }
       .tag { min-height: 74px; padding: 20px .35rem .4rem; }
       .tag strong { font-size: .92rem; }
       .tag em { margin-top: .1rem; font-size: .9rem; }
@@ -242,7 +267,7 @@
       h1 { padding: .25rem .5rem 34px; font-size: 1.5rem; }
       .extra { display: none; }
       #presents { gap: 1.25rem; padding: 0 1rem 8px; }
-      .box { height: clamp(66px, calc(100vh - 260px), 130px); height: clamp(66px, calc(100dvh - 260px), 130px); }
+      .box { height: clamp(60px, calc(100vh - 275px), 130px); height: clamp(60px, calc(100dvh - 275px), 130px); }
       .tag { min-height: 70px; padding: 20px .35rem .3rem; }
       .tag strong { font-size: .85rem; }
       .tag em { margin-top: 0; font-size: .85rem; }
@@ -314,7 +339,20 @@
         </g>
       </svg>
 
-      <h1>Christmas Duets</h1>
+      <h1>
+        <span class="sub">🎄 ❄️ Christmas 2008: ❄️ 🎄</span>
+        <span class="row">
+          <svg class="cane" viewBox="0 0 30 50" aria-hidden="true"><use href="#cane"/></svg>
+          <span class="big">Holiday Duets</span>
+          <svg class="cane flip" viewBox="0 0 30 50" aria-hidden="true"><use href="#cane"/></svg>
+        </span>
+      </h1>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="cane" viewBox="0 0 30 50">
+          <path d="M8 46 V15 a8 8 0 0 1 16 0 v4" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+          <path d="M8 46 V15 a8 8 0 0 1 16 0 v4" fill="none" stroke="#e3212f" stroke-width="7" stroke-dasharray="5 6"/>
+        </symbol>
+      </svg>
 
       <!-- untagged presents -->
       <div aria-hidden="true">
@@ -393,7 +431,7 @@
       navigator.mediaSession.setActionHandler('nexttrack', () => skip(1));
       player.addEventListener('play', () => {
         const { title, by } = boxes[current].dataset;
-        navigator.mediaSession.metadata = new MediaMetadata({ title, artist: by, album: 'Christmas Duets' });
+        navigator.mediaSession.metadata = new MediaMetadata({ title, artist: by, album: 'Christmas 2008: Holiday Duets' });
       });
     }
 
