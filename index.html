@@ -35,11 +35,71 @@
     button[aria-current="true"] { background: #7d1f27; border-color: #e8c872; }
     audio { width: 100%; }
     #status { text-align: center; min-height: 1.5em; }
+    /* ---- maximum festive ---- */
+    body {
+      overflow-x: hidden;
+      background: repeating-linear-gradient(45deg, #b3121f 0 30px, #0b6b2e 30px 60px);
+    }
+    main {
+      position: relative; z-index: 1; box-sizing: border-box;
+      margin: 5rem 0; padding: 1.5rem;
+      background: #0f2a22; border-radius: 1rem;
+      border: 10px dashed #e8c872;
+      box-shadow: 0 0 40px 10px #ffd700;
+    }
+    h1 {
+      font-size: 2.2rem; font-weight: bold; color: #ffd700;
+      text-shadow: 3px 3px #b3121f, -3px -3px #0b6b2e;
+      animation: wobble 1s ease-in-out infinite alternate;
+    }
+    button::before { content: "\1F384  "; }
+    button::after { content: "\1F381"; float: right; }
+    button[aria-current="true"] { animation: pulse .8s ease-in-out infinite alternate; }
+    .lights {
+      position: fixed; left: 0; right: 0; z-index: 2; pointer-events: none;
+      display: flex; justify-content: space-around; border-top: 3px solid #123;
+    }
+    .lights.top { top: 8px; }
+    .lights.bottom { bottom: 14px; }
+    .lights i {
+      width: 14px; height: 22px; border-radius: 50%;
+      background: currentColor; box-shadow: 0 0 16px 6px currentColor;
+      animation: twinkle 1s ease-in-out infinite alternate;
+    }
+    .lights i:nth-child(4n+1) { color: #ff2d2d; }
+    .lights i:nth-child(4n+2) { color: #2dff57; animation-delay: -.5s; }
+    .lights i:nth-child(4n+3) { color: #2da8ff; animation-delay: -.25s; }
+    .lights i:nth-child(4n)   { color: #ffe12d; animation-delay: -.75s; }
+    .deco { position: fixed; pointer-events: none; user-select: none; line-height: 1; }
+    .flake { top: -3rem; z-index: 3; opacity: .85; animation: fall linear infinite; }
+    .sleigh { top: 2.5rem; left: 0; z-index: 3; font-size: 3rem; white-space: nowrap; animation: fly 9s linear infinite; }
+    .corner { font-size: clamp(3rem, 12vw, 9rem); animation: wobble 1.2s ease-in-out infinite alternate; }
+    .banner { text-align: center; font-size: 1.8rem; margin: .5rem 0; }
+    @keyframes twinkle { to { opacity: .25; } }
+    @keyframes wobble { from { transform: rotate(-4deg); } to { transform: rotate(4deg) scale(1.04); } }
+    @keyframes pulse { to { transform: scale(1.05); box-shadow: 0 0 20px #ffd700; } }
+    @keyframes fall { to { transform: translate(60px, 115vh) rotate(360deg); } }
+    @keyframes fly { from { transform: translateX(-110%); } to { transform: translateX(100vw); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, .lights i { animation: none !important; }
+      .flake, .sleigh { display: none; }
+    }
   </style>
 </head>
 <body>
+  <div aria-hidden="true">
+    <div class="lights top"></div>
+    <div class="lights bottom"></div>
+    <div class="deco sleigh">🦌🦌🦌🦌🛷🎅💨</div>
+    <div class="deco corner" style="left:2vw;bottom:3rem">🎄</div>
+    <div class="deco corner" style="right:2vw;bottom:3rem">⛄</div>
+    <div class="deco corner" style="left:2vw;top:7rem">🎅</div>
+    <div class="deco corner" style="right:2vw;top:7rem">🌟</div>
+  </div>
   <main>
-    <h1>Our Christmas Songs</h1>
+    <div class="banner" aria-hidden="true">🎅🤶🦌⛄🦌🧝</div>
+    <h1>🎄 Our Christmas Songs 🎄</h1>
+    <div class="banner" aria-hidden="true">🔔⭐🍪🥛🕯️🔔</div>
     <ol id="list">
       <li><button data-src="songs/oh-holy-night.mp3">Oh Holy Night</button></li>
       <li><button data-src="songs/baby-its-cold-outside.mp3">Baby It's Cold Outside</button></li>
@@ -48,6 +108,7 @@
     </ol>
     <audio id="player" controls preload="metadata"></audio>
     <p id="status" role="status"></p>
+    <div class="banner" aria-hidden="true">🎁🍬❄️☃️❄️🍬🎁</div>
   </main>
   <script>
     const player = document.getElementById('player');
@@ -75,6 +136,22 @@
       status.textContent = "Sorry, this song couldn't be loaded.";
     });
     select(0);
+
+    document.querySelectorAll('.lights').forEach(row => {
+      for (let i = 0; i < Math.ceil(innerWidth / 40); i++) row.append(document.createElement('i'));
+    });
+    const flakes = ['❄️', '❅', '❆', '❄️', '🎁', '🍬', '⭐'];
+    for (let i = 0; i < 60; i++) {
+      const f = document.createElement('div');
+      f.className = 'deco flake';
+      f.setAttribute('aria-hidden', 'true');
+      f.textContent = flakes[i % flakes.length];
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.fontSize = 1 + Math.random() * 1.5 + 'rem';
+      f.style.animationDuration = 5 + Math.random() * 8 + 's';
+      f.style.animationDelay = -Math.random() * 13 + 's';
+      document.body.append(f);
+    }
   </script>
 </body>
 </html>
