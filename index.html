@@ -49,11 +49,9 @@
       overflow: visible; /* lets the upper branches fill tall screens */
     }
     h1 {
-      position: absolute;
-      top: .6rem;
-      left: 0;
-      right: 0;
-      margin: 0;
+      position: relative; /* takes its own space, so presents can't cover it */
+      margin: 0 0 auto;
+      padding: calc(.6rem + env(safe-area-inset-top)) .5rem 40px; /* 40px clears the bows */
       text-align: center;
       font-size: clamp(1.8rem, 6vw, 3.2rem);
       color: #ffd75e;
@@ -217,7 +215,7 @@
     @media (max-width: 640px) and (orientation: portrait) {
       #room { min-height: 440px; }
       #tree { left: -25%; width: 150%; }
-      h1 { top: calc(.5rem + env(safe-area-inset-top)); }
+      h1 { padding-top: calc(.5rem + env(safe-area-inset-top)); font-size: 2rem; }
       .extra { display: none; }
       #presents {
         grid-template-columns: repeat(2, 1fr);
@@ -237,7 +235,7 @@
     /* ---------- phones, sideways: one short row ---------- */
     @media (max-height: 500px) and (orientation: landscape) {
       #room { min-height: 260px; }
-      h1 { top: .25rem; font-size: 1.5rem; }
+      h1 { padding: .25rem .5rem 34px; font-size: 1.5rem; }
       .extra { display: none; }
       #presents { gap: 1.25rem; padding: 0 1rem 8px; }
       .box { height: clamp(66px, calc(100vh - 260px), 130px); height: clamp(66px, calc(100dvh - 260px), 130px); }
