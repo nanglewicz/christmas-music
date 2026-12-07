@@ -8,10 +8,13 @@
   <title>Christmas 2008: Holiday Duets</title>
   <style>
     * { box-sizing: border-box; }
+    html { overflow: hidden; overscroll-behavior: none; }
     body {
       margin: 0;
-      height: 100vh;
-      height: 100dvh;
+      position: fixed; /* fills the visible screen and cannot scroll */
+      inset: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
       display: flex;
       flex-direction: column;
       font-family: Georgia, serif;
@@ -23,8 +26,7 @@
     #scene {
       flex: 1;
       min-height: 0;
-      overflow-y: auto;
-      overflow-x: hidden;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
     }
@@ -32,7 +34,7 @@
       position: relative;
       overflow: hidden;
       flex: 1 0 auto;
-      min-height: 560px;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -110,18 +112,14 @@
         var(--color);
       box-shadow: 0 4px 6px #0006;
     }
-    /* bow */
-    .box::after {
-      content: "";
+    .bow {
       position: absolute;
-      left: calc(50% - 40px);
-      top: -34px;
-      width: 80px;
-      height: 30px;
-      background:
-        radial-gradient(circle at 50% 75%, var(--ribbon) 0 9px, transparent 10px),
-        radial-gradient(ellipse at 24% 55%, transparent 0 5px, var(--ribbon) 6px 18px, transparent 19px),
-        radial-gradient(ellipse at 76% 55%, transparent 0 5px, var(--ribbon) 6px 18px, transparent 19px);
+      left: calc(50% - 55px);
+      top: -49px;
+      width: 110px;
+      height: 60px;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 3px #0008);
     }
     @media (hover: hover) { .box:hover { transform: translateY(-6px); } }
     .box:focus-visible { outline: 4px solid #fff; outline-offset: 14px; }
@@ -256,6 +254,7 @@
       .tag { min-height: 74px; padding: 20px .35rem .4rem; }
       .tag strong { font-size: .92rem; }
       .tag em { margin-top: .1rem; font-size: .9rem; }
+      .bow { left: calc(50% - 42px); top: -38px; width: 84px; height: 46px; }
       .play { width: 64px; height: 64px; }
       .play::after { left: 20px; top: 14px; border-width: 14px 0 14px 22px; }
       .present.playing .play::after { left: 17px; top: 15px; width: 6px; height: 26px; border-width: 0 8px; }
@@ -271,6 +270,7 @@
       .tag { min-height: 70px; padding: 20px .35rem .3rem; }
       .tag strong { font-size: .85rem; }
       .tag em { margin-top: 0; font-size: .85rem; }
+      .bow { left: calc(50% - 38px); top: -35px; width: 76px; height: 42px; }
       .play { width: 56px; height: 56px; }
       .play::after { left: 17px; top: 12px; border-width: 12px 0 12px 19px; }
       .present.playing .play::after { left: 14px; top: 13px; width: 6px; height: 22px; border-width: 0 7px; }
@@ -348,6 +348,23 @@
         </span>
       </h1>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="bow" viewBox="0 0 120 66">
+          <g style="fill:var(--ribbon)" stroke="#0007" stroke-width="1.5" stroke-linejoin="round">
+            <!-- tails -->
+            <path d="M54 40 L26 62 L38 60 L42 66 L66 44 Z"/>
+            <path d="M66 40 L94 62 L82 60 L78 66 L54 44 Z"/>
+            <!-- loops -->
+            <path d="M57 38 C42 8 8 -2 4 18 C0 40 30 52 57 42 Z"/>
+            <path d="M63 38 C78 8 112 -2 116 18 C120 40 90 52 63 42 Z"/>
+          </g>
+          <!-- inside of the loops and folds -->
+          <path d="M52 37 C40 18 18 10 15 21 C13 33 32 40 52 39 Z" fill="#0005"/>
+          <path d="M68 37 C80 18 102 10 105 21 C107 33 88 40 68 39 Z" fill="#0005"/>
+          <path d="M12 16 C20 6 36 10 46 22 M108 16 C100 6 84 10 74 22" fill="none" stroke="#fff9" stroke-width="3" stroke-linecap="round"/>
+          <!-- knot -->
+          <rect x="49" y="29" width="22" height="20" rx="8" style="fill:var(--ribbon)" stroke="#0008" stroke-width="2"/>
+          <path d="M55 34 Q60 31 65 34" fill="none" stroke="#fff9" stroke-width="2.5" stroke-linecap="round"/>
+        </symbol>
         <symbol id="cane" viewBox="0 0 30 50">
           <path d="M8 46 V15 a8 8 0 0 1 16 0 v4" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
           <path d="M8 46 V15 a8 8 0 0 1 16 0 v4" fill="none" stroke="#e3212f" stroke-width="7" stroke-dasharray="5 6"/>
@@ -364,19 +381,19 @@
 
       <ul id="presents">
         <li class="present" style="--h:170px; --color:#b3202c; --paper:radial-gradient(circle, #fff6 4px, transparent 5px) 0 0/26px 26px #b3202c; --ribbon:#ffd75e; --tilt:-3deg">
-          <button class="box" data-src="songs/oh-holy-night.mp3" data-title="Oh Holy Night" data-by="Nick"><span class="play"></span></button>
+          <button class="box" data-src="songs/oh-holy-night.mp3" data-title="Oh Holy Night" data-by="Nick"><svg class="bow" viewBox="0 0 120 66" aria-hidden="true"><use href="#bow"/></svg><span class="play"></span></button>
           <div class="tag"><strong>Oh Holy Night</strong><em>by Nick</em></div>
         </li>
         <li class="present" style="--h:140px; --color:#2257a8; --paper:repeating-linear-gradient(45deg, #2257a8 0 14px, #3670c4 14px 28px); --ribbon:#e8eef7; --tilt:2deg">
-          <button class="box" data-src="songs/baby-its-cold-outside.mp3" data-title="Baby It's Cold Outside" data-by="Chris"><span class="play"></span></button>
+          <button class="box" data-src="songs/baby-its-cold-outside.mp3" data-title="Baby It's Cold Outside" data-by="Chris"><svg class="bow" viewBox="0 0 120 66" aria-hidden="true"><use href="#bow"/></svg><span class="play"></span></button>
           <div class="tag"><strong>Baby It's Cold Outside</strong><em>by Chris</em></div>
         </li>
         <li class="present" style="--h:190px; --color:#1f8a4c; --paper:repeating-linear-gradient(90deg, #1f8a4c 0 18px, #2aa35d 18px 36px); --ribbon:#d62839; --tilt:-2deg">
-          <button class="box" data-src="songs/christmas-time-is-here.mp3" data-title="Christmas Time Is Here" data-by="Nick"><span class="play"></span></button>
+          <button class="box" data-src="songs/christmas-time-is-here.mp3" data-title="Christmas Time Is Here" data-by="Nick"><svg class="bow" viewBox="0 0 120 66" aria-hidden="true"><use href="#bow"/></svg><span class="play"></span></button>
           <div class="tag"><strong>Christmas Time Is Here</strong><em>by Nick</em></div>
         </li>
         <li class="present" style="--h:155px; --color:#6d2f8f; --paper:radial-gradient(circle, #ffd75e99 3px, transparent 4px) 0 0/22px 22px #6d2f8f; --ribbon:#f4f1e8; --tilt:3deg">
-          <button class="box" data-src="songs/christmas-shoes.mp3" data-title="Christmas Shoes" data-by="Logan"><span class="play"></span></button>
+          <button class="box" data-src="songs/christmas-shoes.mp3" data-title="Christmas Shoes" data-by="Logan"><svg class="bow" viewBox="0 0 120 66" aria-hidden="true"><use href="#bow"/></svg><span class="play"></span></button>
           <div class="tag"><strong>Christmas Shoes</strong><em>by Logan</em></div>
         </li>
       </ul>
@@ -450,6 +467,21 @@
     });
 
     select(0);
+
+    // Shrink the presents until everything fits, whatever the phone's real screen space is.
+    const scene = document.getElementById('scene');
+    const presents = document.getElementById('presents');
+    function fit() {
+      let zoom = 1;
+      presents.style.zoom = zoom;
+      while (scene.scrollHeight > scene.clientHeight + 1 && zoom > .4) {
+        zoom -= .03;
+        presents.style.zoom = zoom;
+      }
+      scene.scrollTop = 0;
+    }
+    new ResizeObserver(fit).observe(scene);
+    addEventListener('load', fit);
   </script>
 </body>
 </html>
