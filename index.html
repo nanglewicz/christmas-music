@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Our Christmas Songs</title>
+  <title>Christmas Duets</title>
   <style>
     body {
       margin: 0;
@@ -36,6 +36,7 @@
     audio { width: 100%; }
     #status { text-align: center; min-height: 1.5em; }
     /* ---- maximum festive ---- */
+    button small { display: block; margin-left: 1.8rem; color: #e8c872; font-style: italic; }
     body {
       overflow-x: hidden;
       background: repeating-linear-gradient(45deg, #b3121f 0 30px, #0b6b2e 30px 60px);
@@ -53,7 +54,8 @@
       animation: wobble 1s ease-in-out infinite alternate;
     }
     button::before { content: "\1F384  "; }
-    button::after { content: "\1F381"; float: right; }
+    button { position: relative; }
+    button::after { content: "\1F381"; position: absolute; right: 1rem; top: 35%; }
     button[aria-current="true"] { animation: pulse .8s ease-in-out infinite alternate; }
     .lights {
       position: fixed; left: 0; right: 0; z-index: 2; pointer-events: none;
@@ -98,13 +100,13 @@
   </div>
   <main>
     <div class="banner" aria-hidden="true">🎅🤶🦌⛄🦌🧝</div>
-    <h1>🎄 Our Christmas Songs 🎄</h1>
+    <h1>Christmas Duets</h1>
     <div class="banner" aria-hidden="true">🔔⭐🍪🥛🕯️🔔</div>
     <ol id="list">
-      <li><button data-src="songs/oh-holy-night.mp3">Oh Holy Night</button></li>
-      <li><button data-src="songs/baby-its-cold-outside.mp3">Baby It's Cold Outside</button></li>
-      <li><button data-src="songs/christmas-time-is-here.mp3">Christmas Time Is Here</button></li>
-      <li><button data-src="songs/christmas-shoes.mp3">Christmas Shoes</button></li>
+      <li><button data-src="songs/oh-holy-night.mp3">Oh Holy Night <small>by Nick</small></button></li>
+      <li><button data-src="songs/baby-its-cold-outside.mp3">Baby It's Cold Outside <small>by Chris</small></button></li>
+      <li><button data-src="songs/christmas-time-is-here.mp3">Christmas Time Is Here <small>by Nick</small></button></li>
+      <li><button data-src="songs/christmas-shoes.mp3">Christmas Shoes <small>by Logan</small></button></li>
     </ol>
     <audio id="player" controls preload="metadata"></audio>
     <p id="status" role="status"></p>
