@@ -119,7 +119,7 @@
       width: 110px;
       height: 60px;
       pointer-events: none;
-      filter: drop-shadow(0 3px 3px #0008);
+      filter: drop-shadow(0 4px 4px #0006);
     }
     @media (hover: hover) { .box:hover { transform: translateY(-6px); } }
     .box:focus-visible { outline: 4px solid #fff; outline-offset: 14px; }
@@ -229,6 +229,35 @@
     }
     .cane { width: .6em; height: 1em; flex: none; filter: drop-shadow(0 2px 3px #000); rotate: -12deg; }
     .cane.flip { transform: scaleX(-1); rotate: 12deg; }
+
+    /* ---------- snow, only while music plays ---------- */
+    #snow {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .8s, visibility .8s;
+    }
+    body.playing #snow { opacity: 1; visibility: visible; }
+    #snow i { position: absolute; top: 0; height: 100%; animation: fall linear infinite; }
+    #snow i::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: #fff;
+      opacity: .85;
+    }
+    @keyframes fall {
+      from { transform: translate(0, -100%); }
+      to   { transform: translate(30px, 2%); }
+    }
+    @media (prefers-reduced-motion: reduce) { #snow { display: none; } }
 
     /* ---------- touch ---------- */
     .present { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; }
@@ -348,28 +377,33 @@
         </span>
       </h1>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <!-- flat, soft-shaded bow, drawn like the boxes and lids -->
+        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".2"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".2"/>
+        </linearGradient>
         <symbol id="bow" viewBox="0 0 120 66">
-          <g style="fill:var(--ribbon)" stroke="#0007" stroke-width="1.5" stroke-linejoin="round">
-            <!-- tails -->
-            <path d="M54 40 L26 62 L38 60 L42 66 L66 44 Z"/>
-            <path d="M66 40 L94 62 L82 60 L78 66 L54 44 Z"/>
-            <!-- loops -->
-            <path d="M57 38 C42 8 8 -2 4 18 C0 40 30 52 57 42 Z"/>
-            <path d="M63 38 C78 8 112 -2 116 18 C120 40 90 52 63 42 Z"/>
+          <!-- tails with notched ends -->
+          <g style="fill:var(--ribbon)">
+            <path d="M52 48 L30 66 L34 56 L24 56 L48 42 Z"/>
+            <path d="M68 48 L90 66 L86 56 L96 56 L72 42 Z"/>
           </g>
-          <!-- inside of the loops and folds -->
-          <path d="M52 37 C40 18 18 10 15 21 C13 33 32 40 52 39 Z" fill="#0005"/>
-          <path d="M68 37 C80 18 102 10 105 21 C107 33 88 40 68 39 Z" fill="#0005"/>
-          <path d="M12 16 C20 6 36 10 46 22 M108 16 C100 6 84 10 74 22" fill="none" stroke="#fff9" stroke-width="3" stroke-linecap="round"/>
+          <!-- two loops -->
+          <path style="fill:var(--ribbon)" d="M60 46 L16 14 Q8 10 8 20 V50 Q8 60 17 57 Z M60 46 L104 14 Q112 10 112 20 V50 Q112 60 103 57 Z"/>
+          <path fill="url(#shade)" d="M60 46 L16 14 Q8 10 8 20 V50 Q8 60 17 57 Z M60 46 L104 14 Q112 10 112 20 V50 Q112 60 103 57 Z"/>
+          <!-- openings of the loops -->
+          <path fill="#0004" d="M44 43 L19 27 V46 Z M76 43 L101 27 V46 Z"/>
           <!-- knot -->
-          <rect x="49" y="29" width="22" height="20" rx="8" style="fill:var(--ribbon)" stroke="#0008" stroke-width="2"/>
-          <path d="M55 34 Q60 31 65 34" fill="none" stroke="#fff9" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="48" y="34" width="24" height="24" rx="4" style="fill:var(--ribbon)"/>
+          <rect x="48" y="34" width="24" height="24" rx="4" fill="url(#shade)"/>
         </symbol>
         <symbol id="cane" viewBox="0 0 30 50">
           <path d="M8 46 V15 a8 8 0 0 1 16 0 v4" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
           <path d="M8 46 V15 a8 8 0 0 1 16 0 v4" fill="none" stroke="#e3212f" stroke-width="7" stroke-dasharray="5 6"/>
         </symbol>
       </svg>
+
+      <div id="snow" aria-hidden="true"></div>
 
       <!-- untagged presents -->
       <div aria-hidden="true">
@@ -459,13 +493,26 @@
     });
     player.addEventListener('pause', update);
     player.addEventListener('ended', () => {
-      if (current + 1 < boxes.length) { select(current + 1); play(); }
-      else update();
+      select((current + 1) % boxes.length); // after the last song, start over
+      play();
     });
     player.addEventListener('error', () => {
       now.textContent = "Sorry, this song couldn't be loaded.";
     });
 
+
+    // snowflakes; the body "playing" class shows them
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 60; i++) {
+      const flake = document.createElement('i');
+      flake.style.left = Math.random() * 100 + '%';
+      flake.style.setProperty('--size', 3 + Math.random() * 6 + 'px');
+      flake.style.animationDuration = 5 + Math.random() * 7 + 's';
+      flake.style.animationDelay = -Math.random() * 12 + 's';
+      snow.append(flake);
+    }
+    player.addEventListener('play', () => document.body.classList.add('playing'));
+    player.addEventListener('pause', () => document.body.classList.remove('playing'));
     select(0);
 
     // Shrink the presents until everything fits, whatever the phone's real screen space is.
